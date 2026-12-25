@@ -150,22 +150,20 @@ var i18n = window.hwpT;
   }
 
   // 수식 sentinel 보호 — marked가 $...$·\[...\] 내 _·*·\ 를 마크다운으로 깨지 않도록
-  function mdProtectMath(text) {
+  // 수식 가려내기는 변환 엔진의 preprocessMath 를 그대로 쓴다 — 따로 구현하면
+  // 통화 `$` 처리 등이 어긋나 미리보기와 HWPX 결과가 달라진다.
+  function mdProtectMath(md) {
+    var MH = window.MarkdownToHwpx;
+    var r = MH.preprocessMath(md, function (latex) { return latex; });
     var phs = [];
-    function add(latex, block) {
-      var i = phs.length;
-      phs.push({ latex: latex, block: block });
-      return 'MDPREVMATHX' + i + 'XEND';
+    function restore(text, sentinel, list, block) {
+      return text.replace(new RegExp(sentinel + '(\\d+)' + sentinel, 'g'), function (_m, i) {
+        phs.push({ latex: list[+i], block: block });
+        return 'MDPREVMATHX' + (phs.length - 1) + 'XEND';
+      });
     }
-    var fences = [];
-    var masked = text.replace(/```[\s\S]*?```|~~~[\s\S]*?~~~/g, function (m) {
-      var i = fences.length; fences.push(m); return 'MDPREVFENCEX' + i + 'XEND';
-    });
-    masked = masked.replace(/\$\$([\s\S]+?)\$\$/g, function (_m, b) { return add(b, true); });
-    masked = masked.replace(/\\\[([\s\S]+?)\\\]/g, function (_m, b) { return add(b, true); });
-    masked = masked.replace(/\\\(([\s\S]+?)\\\)/g, function (_m, b) { return add(b, false); });
-    masked = masked.replace(/(^|[^\\$])\$([^\$\n]+?)\$(?!\d)/g, function (m, pre, b) { return pre + add(b, false); });
-    masked = masked.replace(/MDPREVFENCEX(\d+)XEND/g, function (_m, i) { return fences[+i]; });
+    var masked = restore(r.md, r.sentinel, r.placeholders, true);
+    masked = restore(masked, r.inlineSentinel, r.inlinePlaceholders, false);
     return { md: masked, phs: phs };
   }
 
@@ -173,7 +171,15 @@ var i18n = window.hwpT;
     return html.replace(/MDPREVMATHX(\d+)XEND/g, function (_m, i) {
       var ph = phs[+i];
       if (!ph) return _m;
-      return ph.block ? ('$$' + ph.latex + '$$') : ('$' + ph.latex + '$');
+      var tex = escHtml(ph.latex); // `x<y` 가 태그로 읽히지 않게
+      // 본문의 통화 `$` 가 KaTeX 에 수식으로 짝지어지지 않게 구분자는 \( \) · \[ \] 만 쓴다
+      return ph.block ? ('\\[' + tex + '\\]') : ('\\(' + tex + '\\)');
+    });
+  }
+
+  function escHtml(v) {
+    return String(v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
 
@@ -195,8 +201,6 @@ var i18n = window.hwpT;
         try {
           renderMathInElement(previewContent, {
             delimiters: [
-              { left: '$$', right: '$$', display: true },
-              { left: '$', right: '$', display: false },
               { left: '\\(', right: '\\)', display: false },
               { left: '\\[', right: '\\]', display: true }
             ],
