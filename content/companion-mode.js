@@ -100,6 +100,7 @@
   }
 
   document.addEventListener('copy', function () {
+    if (document.documentElement.hasAttribute('data-hwip-off')) return; // 이 사이트에서 꺼 둠
     if (!enabled || !available) return;
     var source = extractSelection();
     if (!source) return;

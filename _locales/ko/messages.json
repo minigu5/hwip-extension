@@ -51,19 +51,13 @@
     "message": "설정"
   },
   "popupTitle": {
-    "message": "휩 - LaTeX → 한글 수식"
+    "message": "휩"
   },
   "siteLinkTitle": {
     "message": "웹사이트로 이동"
   },
-  "pageChecking": {
-    "message": "현재 페이지 확인 중…"
-  },
   "companionChecking": {
     "message": "Windows 프로그램 확인 중…"
-  },
-  "companionOptInOff": {
-    "message": "Windows 수식 개체 변환 꺼짐 · 설정에서 켤 수 있습니다"
   },
   "companionNotConnected": {
     "message": "Windows 프로그램을 실행해 주세요"
@@ -72,49 +66,37 @@
     "message": "Windows 수식 개체 변환"
   },
   "companionNotFound": {
-    "message": "Windows 프로그램을 찾지 못했어요. 설치·실행 후 다시 켜 주세요"
+    "message": "프로그램을 찾지 못했어요. 설치한 뒤 다시 켜 주세요."
   },
   "companionDownload": {
     "message": "프로그램 받기"
   },
   "companionConnected": {
-    "message": "Windows 프로그램 연결됨 · 한글 수식 개체 모드"
-  },
-  "companionBasicMode": {
-    "message": "기본 모드 · 기존 확장 기능 사용 중"
-  },
-  "enableOnPage": {
-    "message": "이 페이지에서 켜기"
+    "message": "Windows 프로그램 연결됨"
   },
   "openSettingsPage": {
-    "message": "설정 페이지 열기"
+    "message": "설정 열기"
   },
   "inputLabel": {
-    "message": "입력 (LaTeX)"
+    "message": "LaTeX"
   },
   "inputPlaceholder": {
-    "message": "예: $$$$\\frac{2\\pi}{24}(t - \\phi_1)$$$$"
+    "message": "$$$\\frac{a}{b}$$$"
   },
   "outputLabel": {
-    "message": "출력 (한글 수식)"
-  },
-  "hintDefault": {
-    "message": "입력하면 자동 변환됩니다. 결과를 복사해 한글 수식 편집기에 붙여넣으세요."
-  },
-  "hintCopied": {
-    "message": "클립보드에 복사됨 ✓"
+    "message": "한글 수식"
   },
   "back": {
     "message": "뒤로"
   },
   "settingAutoMath": {
-    "message": "수식 변환 자동 감지"
+    "message": "수식 복사 버튼"
   },
   "settingAutoReport": {
-    "message": "AI 답변을 HWP로 변환"
+    "message": "문서로 저장 버튼"
   },
   "settingsReloadHint": {
-    "message": "웹사이트를 새로고침해야 적용됩니다."
+    "message": "페이지를 새로고침하면 적용됩니다."
   },
   "settingLanguage": {
     "message": "언어"
@@ -125,116 +107,20 @@
   "convertFailedNetwork": {
     "message": "변환 실패 (네트워크 오류)"
   },
-  "permRequesting": {
-    "message": "권한 요청 중…"
-  },
   "permDenied": {
-    "message": "권한이 거부되어 활성화할 수 없습니다."
-  },
-  "activating": {
-    "message": "활성화 중…"
-  },
-  "activatedPersist": {
-    "message": "✓ 이 페이지에서 활성화됨. 새로고침해도 유지됩니다."
+    "message": "권한을 허용해야 켤 수 있습니다."
   },
   "permGrantedReload": {
-    "message": "✓ 권한 부여 완료. 새로고침하면 활성화됩니다."
-  },
-  "fileGuideTitle": {
-    "message": "로컬 파일에서 켜려면 한 가지 설정이 필요합니다"
-  },
-  "fileGuideStep1": {
-    "message": "아래 <b>설정 페이지 열기</b> 버튼을 누르세요."
-  },
-  "fileGuideStep2": {
-    "message": "열린 페이지에서 <code>파일 URL에 대한 액세스 허용</code> 토글을 켜세요."
-  },
-  "fileGuideStep3": {
-    "message": "이 PDF/HTML 파일 탭으로 돌아와 새로고침하면 자동으로 활성화됩니다."
-  },
-  "fileGuideNote": {
-    "message": "이 토글은 Chrome 정책상 사용자가 직접 켜야 합니다. 확장이 자동으로 켤 수 없습니다."
+    "message": "페이지를 새로고침하면 켜집니다."
   },
   "fileAccessNeeded": {
-    "message": "파일 URL 액세스 허용이 필요합니다."
-  },
-  "internalGuideTitle": {
-    "message": "이 페이지는 Chrome 보안 정책상 확장이 동작할 수 없습니다"
-  },
-  "internalPdfStep1": {
-    "message": "이 PDF를 컴퓨터에 <b>다운로드</b>하세요."
-  },
-  "internalPdfStep2": {
-    "message": "다운로드한 파일을 Chrome으로 열면 <code>file://</code> 주소가 됩니다."
-  },
-  "internalPdfStep3": {
-    "message": "그 페이지에서 다시 팝업을 열고 <b>이 페이지에서 켜기</b>를 누르세요. (필요 시 파일 URL 액세스 토글 안내가 한 번 더 뜹니다.)"
-  },
-  "internalStep1": {
-    "message": "<code>chrome://</code>, 다른 확장 페이지, Chrome 웹 스토어 등은 어떤 확장도 스크립트를 넣을 수 없도록 Chrome이 막아둔 영역입니다."
-  },
-  "internalStep2": {
-    "message": "수식이 있는 일반 웹 페이지를 새 탭에서 여세요. 거기서 <b>이 페이지에서 켜기</b>가 동작합니다."
-  },
-  "internalStep3": {
-    "message": "급할 땐 수식 LaTeX를 복사해 이 팝업 상단 입력창에 직접 붙여넣어 변환할 수 있습니다."
-  },
-  "internalPdfNote": {
-    "message": "브라우저 안에서 보이는 PDF는 내장 PDF 뷰어 확장이 격리된 iframe으로 렌더링합니다. 외부 확장이 그 안에 접근할 방법은 없습니다."
-  },
-  "unavailableHere": {
-    "message": "이 페이지에서는 사용할 수 없습니다."
-  },
-  "autoSupported": {
-    "message": "✓ 이 페이지는 자동으로 지원됩니다."
-  },
-  "activatedHover": {
-    "message": "✓ 이 페이지에서 활성화됨. 수식 위에 마우스를 올려보세요."
-  },
-  "pdfPageStatus": {
-    "message": "PDF 페이지입니다 — 켜기 후에도 PDF 내부엔 접근 못 함을 참고하세요."
-  },
-  "notInAutoList": {
-    "message": "자동 지원 목록에 없는 페이지입니다."
-  },
-  "activateFailedUrl": {
-    "message": "활성화 실패: URL을 해석할 수 없습니다."
-  },
-  "pdfGuideTitle": {
-    "message": "PDF 페이지에서의 동작 안내"
-  },
-  "pdfGuideStep1": {
-    "message": "페이지 자체는 활성화됩니다."
-  },
-  "pdfGuideStep2": {
-    "message": "PDF 안의 수식은 텍스트로 선택·복사한 뒤 위 입력창에 붙여넣어 변환하세요."
-  },
-  "pdfNote": {
-    "message": "Chrome PDF 뷰어 내부는 격리된 iframe이라 PDF 안의 수식은 호버 감지가 안 됩니다. 텍스트를 선택해 복사한 뒤, 이 팝업 상단 입력창에 붙여넣어 변환하세요."
-  },
-  "localPdfStatus": {
-    "message": "로컬 PDF 파일입니다 — 켜려면 파일 URL 액세스가 필요할 수 있습니다."
-  },
-  "localFileStatus": {
-    "message": "로컬 파일 페이지입니다."
-  },
-  "activatedShort": {
-    "message": "✓ 이 페이지에서 활성화됨."
-  },
-  "localPdfGuideTitle": {
-    "message": "로컬 PDF에서의 동작 안내"
-  },
-  "webstoreBlocked": {
-    "message": "Chrome 웹 스토어에서는 사용할 수 없습니다."
-  },
-  "howToActivate": {
-    "message": "활성화 방법 보기"
+    "message": "설정에서 ‘파일 URL에 대한 액세스 허용’을 켜 주세요."
   },
   "sidepanelDocTitle": {
     "message": "HWPX 변환 — 휩"
   },
   "sidepanelHeading": {
-    "message": "📄 HWPX 문서로 변환"
+    "message": "한글 문서로 저장"
   },
   "fontLabel": {
     "message": "글꼴"
@@ -252,16 +138,13 @@
     "message": "파일명"
   },
   "fileNamePlaceholder": {
-    "message": "비워두면 자동 감지"
+    "message": "자동"
   },
   "statusInitial": {
-    "message": "AI 응답에서 추출한 마크다운을 변환합니다…"
+    "message": "불러오는 중…"
   },
   "download": {
     "message": "다운로드"
-  },
-  "previewLabel": {
-    "message": "미리보기"
   },
   "previewLoading": {
     "message": "내용을 불러오는 중…"
@@ -294,10 +177,10 @@
     "message": "마크다운이 없습니다."
   },
   "convertingLong": {
-    "message": "변환 중… (수식 포함 문서는 잠시 걸릴 수 있습니다)"
+    "message": "변환 중…"
   },
   "convertDone": {
-    "message": "변환 완료! 파일이 다운로드됩니다."
+    "message": "저장했습니다."
   },
   "convertFailedPrefix": {
     "message": "변환 실패: "
@@ -306,9 +189,21 @@
     "message": "저장소 오류: "
   },
   "nothingToConvert": {
-    "message": "변환할 내용이 없습니다. 페이지에서 다시 버튼을 눌러주세요."
+    "message": "페이지에서 버튼을 다시 눌러 주세요."
   },
   "previewPlaceholderHtml": {
     "message": "AI 응답 아래의 <b>hwpx파일로</b> 버튼을 누르세요."
+  },
+  "siteToggle": {
+    "message": "이 사이트에서 사용"
+  },
+  "notePdf": {
+    "message": "PDF 속 수식은 캡처해서 웹사이트에 붙여넣으세요."
+  },
+  "openSite": {
+    "message": "웹사이트 열기"
+  },
+  "noteBlocked": {
+    "message": "브라우저가 막아 둔 페이지라 켤 수 없습니다."
   }
 }

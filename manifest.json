@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "__MSG_extName__",
   "default_locale": "ko",
-  "version": "0.9.2",
+  "version": "0.9.3",
   "description": "__MSG_extDescription__",
   "permissions": [
     "clipboardWrite",
@@ -72,6 +72,7 @@
         "https://kimi.moonshot.cn/*"
       ],
       "js": [
+        "content/site-switch.js",
         "content/i18n-content.js",
         "content/companion-mode.js",
         "content/content.js",

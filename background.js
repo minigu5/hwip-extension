@@ -20,7 +20,7 @@ importScripts('lib/companion-detection.js');
  */
 
 var SCRIPT_ID = 'hwp-force-on';
-var INJECT_JS_FORCED = ['content/i18n-content.js', 'content/content-forced.js', 'content/companion-mode.js', 'content/content.js', 'content/report-extract.js'];
+var INJECT_JS_FORCED = ['content/site-switch.js', 'content/i18n-content.js', 'content/content-forced.js', 'content/companion-mode.js', 'content/content.js', 'content/report-extract.js'];
 var INJECT_CSS = ['content/content.css'];
 var COMPANION_ALARM = 'hwip-companion-probe';
 var COMPANION_ORIGIN = 'http://127.0.0.1:38473/*';

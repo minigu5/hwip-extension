@@ -10,7 +10,7 @@
   padding: 3px 9px !important;
   border: none !important;
   border-radius: 7px !important;
-  background: #2f6df6 !important;
+  background: #2150d8 !important;
   color: #ffffff !important;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo",
     "Malgun Gothic", sans-serif !important;
@@ -29,12 +29,12 @@
 }
 
 .hwp-copy-btn:hover {
-  background: #2257d4 !important;
+  background: #1b45bf !important;
   opacity: 1 !important;
 }
 
 .hwp-copy-btn.copied {
-  background: #1e9e5a !important;
+  background: #1e7a48 !important;
 }
 
 /* 보고서 → HWPX 변환 버튼 바 */
@@ -46,7 +46,7 @@
 }
 .hwp-report-btn {
   border: none !important;
-  background: #16a34a !important;
+  background: #2150d8 !important;
   color: #ffffff !important;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo",
     "Malgun Gothic", sans-serif !important;
@@ -62,9 +62,15 @@
   appearance: none !important;
 }
 .hwp-report-btn:hover {
-  background: #15803d !important;
+  background: #1b45bf !important;
 }
 .hwp-report-btn:disabled {
   background: #9aafd8 !important;
   cursor: not-allowed !important;
+}
+
+/* 팝업에서 이 사이트를 꺼 두었을 때 (content/site-switch.js) */
+html[data-hwip-off] .hwp-copy-btn,
+html[data-hwip-off] .hwp-report-bar {
+  display: none !important;
 }
